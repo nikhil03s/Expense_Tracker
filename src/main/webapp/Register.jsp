@@ -89,6 +89,7 @@
     <div class="register-container">
       <div class="register-logo">📝</div>
       <h2>Registration</h2>
+      <h4 style="color: red">${msg}</h4>
       <form action="Register" method="post">
         <input type="text" id="username" name="username" placeholder="Username" required /><br />
         <input type="password" id="password" name="password" placeholder="Password" required /><br />

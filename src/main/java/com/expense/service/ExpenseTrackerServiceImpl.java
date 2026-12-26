@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.expense.entity.Expense;
+import com.expense.exception.ExpenseNotFound;
 import com.expense.repository.ExpenseTrackerRepository;
 
 @Service
@@ -20,7 +21,8 @@ public class ExpenseTrackerServiceImpl implements ExpenseTrackerService{
 
 	@Override
 	public Expense findById(Integer eid) {
-		return expenseTrackerRepository.findById(eid).get();
+		return expenseTrackerRepository.findById(eid)
+		        .orElseThrow(() -> new ExpenseNotFound("Expense not found"));
 	}
 
 	@Override

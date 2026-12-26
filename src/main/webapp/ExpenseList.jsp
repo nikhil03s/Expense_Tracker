@@ -217,7 +217,7 @@
 	      </table>
 		  
 		  <div class="bottom-btn">
-		    <a href="Welcome.jsp" class="go-back-btn">⬅ Go Back</a>
+		    <a href="Welcome" class="go-back-btn">⬅ Go Back</a>
 		  </div>
 
 	    </div>

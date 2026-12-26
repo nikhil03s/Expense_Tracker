@@ -60,6 +60,12 @@ public class ExpenseTrackerController {
 	
 	@PostMapping("/Register")
 	public String RegisterUser(User user,Model model) {
+		user.setUid(null);
+		user.setExpenses(null);
+		if (userService.emailExists(user.getEmail())) {
+		    model.addAttribute("msg", "Email already exists, please use a different email");
+		    return "Register.jsp";
+		}
 		boolean isSaved = userService.save(user);
 		
 		if(isSaved) {
@@ -108,6 +114,7 @@ public class ExpenseTrackerController {
 	
 	@PostMapping("/AddExpense")
 	public String saveExpense(Expense expense , Model model, HttpServletRequest request) {
+		expense.setEid(null);
 		HttpSession session = request.getSession(false);
 		String userName = (String) session.getAttribute("username");
 
@@ -128,9 +135,8 @@ public class ExpenseTrackerController {
 	
 	@GetMapping("/DeleteExpense")
 	public String deleteExpensePage(@RequestParam Integer eid, Model model) {
-		String Message = expenseTrackerService.deleteExpense(eid);
-		model.addAttribute("msg", Message);
-		return "ExpenseList.jsp";
+		expenseTrackerService.deleteExpense(eid);
+	    return "redirect:/ExpenseList";
 	}
 	
 	@GetMapping("/Logout")

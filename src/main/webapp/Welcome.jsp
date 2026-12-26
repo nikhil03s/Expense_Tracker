@@ -112,9 +112,10 @@
       <div class="button-group">
         <a class="welcome-link" href="AddExpense">Add Expense</a>
         <a class="welcome-link" href="ExpenseList">Expense List</a>
-		<a class="welcome-link logout-btn" href="Login.jsp">Logout</a>
+		<a class="welcome-link logout-btn" href="Logout">Logout</a>
    
       </div>
+      <h4 style="color: green">${msg}</h4>
       <div class="welcome-info">
         Manage expenses effectively using above links. You can add new expense,
         update it and see history of added expenses.

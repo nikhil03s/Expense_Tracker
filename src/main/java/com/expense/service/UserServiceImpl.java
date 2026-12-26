@@ -36,5 +36,9 @@ public class UserServiceImpl implements UserService{
 		return userReposiory.findByUsername(username).orElseThrow(() -> new UserNotFound("User Not Registered"));
 
 	}
+	@Override
+	public boolean emailExists(String email) {
+	    return userReposiory.existsByEmail(email);
+	}
 
 }

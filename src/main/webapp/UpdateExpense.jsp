@@ -126,7 +126,7 @@
   <body>
     <div class="expense-container">
       <div class="expense-heading">Update Expense</div>
-      <form class="expense-form" action="/UpdateExpense" method="post">
+      <form class="expense-form" action="UpdateExpense" method="post">
         <input
           type="text"
           id="expenseId"

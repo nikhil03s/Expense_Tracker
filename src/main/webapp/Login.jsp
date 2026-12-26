@@ -88,7 +88,7 @@
     <div class="login-container">
       <div class="login-logo">🔒</div>
       <h2>Login Page</h2>
-	  <h4 style="color: green">${succmsg}</h4>
+	  <h4 style="color: green">${msg}</h4>
 	  <h4 style="color: red">${errmsg}</h4>
       <form action = "Login" method = "post">
         <input type="text" id = "username" name = "username" autocomplete = "off" placeholder="Username" required /><br />
@@ -96,7 +96,7 @@
         <button type="submit" value="Login" >Login</button>
       </form>
       <div class="register-link">
-         <a href="Register.jsp">Add new user? Register here</a>
+         <a href="/Register">Add new user? Register here</a>
       </div>
     </div>
   </body>
