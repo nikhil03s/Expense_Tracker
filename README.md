@@ -1,4 +1,4 @@
-# Experience Tracker
+# Expense Tracker
 
 A simple expense tracking web app built with Spring Boot, JSP and PostgreSQL. Users register, log in and manage their own expenses. Authentication is handled by Spring Security with a custom login page.
 
