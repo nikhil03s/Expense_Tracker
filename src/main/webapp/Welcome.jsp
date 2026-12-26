@@ -108,11 +108,15 @@
   </head>
   <body>
     <div class="welcome-container">
-      <div class="welcome-heading">Welcome to Expense Tracker <span style = "color: red" >${username}</span></div>
+      <div class="welcome-heading">Welcome to Expense Tracker <span style = "color: red" >${pageContext.request.userPrincipal.name}</span></div>
       <div class="button-group">
         <a class="welcome-link" href="AddExpense">Add Expense</a>
         <a class="welcome-link" href="ExpenseList">Expense List</a>
-		<a class="welcome-link logout-btn" href="Logout">Logout</a>
+		<form action="Logout" method="post" style="display:inline">
+    <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+    <button type="submit" class="welcome-link logout-btn"
+            style="border:none; cursor:pointer">Logout</button>
+</form>
    
       </div>
       <h4 style="color: green">${msg}</h4>

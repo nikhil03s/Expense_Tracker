@@ -3,6 +3,7 @@ package com.expense.service;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.expense.entity.User;
@@ -15,20 +16,25 @@ public class UserServiceImpl implements UserService{
 	@Autowired
 	private UserReposiory userReposiory;
 	
+	@Autowired
+	private PasswordEncoder passwordEncoder;
+	
+	
 	@Override
 	public boolean save(User user) {
 		Optional<User> opt = userReposiory.findByUsername(user.getUsername());
 		if (opt.isPresent()) {
 			return false;
 		}
+		user.setPassword(passwordEncoder.encode(user.getPassword()));
 		userReposiory.save(user);
 		return true;
 	}
 
-	@Override
-	public boolean login(String username, String password) {
-	    return userReposiory.findByUsernameAndPassword(username, password).isPresent();
-	}
+//	@Override
+//	public boolean login(String username, String password) {
+//	    return userReposiory.findByUsernameAndPassword(username, password).isPresent();
+//	}
 
 
 	@Override

@@ -127,6 +127,7 @@
     <div class="expense-container">
       <div class="expense-heading">Update Expense</div>
       <form class="expense-form" action="UpdateExpense" method="post">
+      <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
         <input
           type="text"
           id="expenseId"

@@ -95,6 +95,7 @@
     <div class="expense-container">
       <div class="expense-heading">Add New Expense</div>
       <form action="AddExpense" method="post" class="expense-form">
+      <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
         <input type="text" id="expensename" name="name" placeholder="Expense Name" autocomplete = "off" required />
         <input type="number" id="amount" name="amount" step="0.01" placeholder="Amount" required />
         <textarea rows="3" id="description" name="description" placeholder="Description" required></textarea>

@@ -89,8 +89,10 @@
       <div class="login-logo">🔒</div>
       <h2>Login Page</h2>
 	  <h4 style="color: green">${msg}</h4>
-	  <h4 style="color: red">${errmsg}</h4>
+	<h4 style="color: red">${param.error != null ? 'Invalid Username or Password' : ''}</h4>
+	<h4 style="color: green">${param.logout != null ? 'Logged out successfully' : ''}</h4>
       <form action = "Login" method = "post">
+      <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
         <input type="text" id = "username" name = "username" autocomplete = "off" placeholder="Username" required /><br />
         <input type="password" id = "password"  name = "password" placeholder="Password" required /><br />
         <button type="submit" value="Login" >Login</button>

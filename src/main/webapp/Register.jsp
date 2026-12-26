@@ -91,6 +91,7 @@
       <h2>Registration</h2>
       <h4 style="color: red">${msg}</h4>
       <form action="Register" method="post">
+      <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
         <input type="text" id="username" name="username" placeholder="Username" required /><br />
         <input type="password" id="password" name="password" placeholder="Password" required /><br />
         <input type="email" id="email" name="email" placeholder="Email" required /><br />

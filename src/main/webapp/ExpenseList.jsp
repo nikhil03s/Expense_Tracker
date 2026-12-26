@@ -200,7 +200,13 @@
 			  				<td><%=expense.getCreatedDate()%></td>
 			  				<td><%=expense.getUpdatedDate()%></td>
 			  				<td><a href="UpdateExpense?eid=<%= expense.getEid()%>">Update</a></td>
-							<td><a href="DeleteExpense?eid=<%= expense.getEid()%>" style = "color: red">Delete</a></td>
+							<td>
+    <form action="DeleteExpense" method="post" style="display:inline">
+        <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+        <input type="hidden" name="eid" value="<%= expense.getEid() %>">
+        <button type="submit" style="color:red; background:none; border:none; cursor:pointer">Delete</button>
+    </form>
+</td>
 						</tr>
 						<%
 						    }
